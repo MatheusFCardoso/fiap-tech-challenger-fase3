@@ -1,0 +1,8 @@
+**
+!requirements.txt
+!app.py
+!install_tokenizer.py
+!lab/
+!lab/*.py
+!.streamlit/
+!.streamlit/config.toml

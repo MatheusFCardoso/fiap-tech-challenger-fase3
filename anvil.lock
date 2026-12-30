@@ -1,0 +1,29 @@
+{
+  "lockfileVersion": 1,
+  "skills": {
+    "database-design": {
+      "version": "0.1.0",
+      "commit": "3eff057354bddd7463db888d4dd1717d1d9fe401",
+      "path": "database-design",
+      "integrity": "sha256-Jdyw4RULNzV47wOZTCM8N2jEv+s9sHUHmBnfE4kMnXU="
+    },
+    "docker-best-practices": {
+      "version": "0.1.0",
+      "commit": "70c8908f5b125d7dd286a6076039bc72053ab4ee",
+      "path": "docker-best-practices",
+      "integrity": "sha256-NjRKPT9QfzUwaIx0nns/gzcm5oqES9vTu3guQ+/mtWA="
+    },
+    "python-best-practices": {
+      "version": "0.1.0",
+      "commit": "f6915a7bc1b45bf5a5c11659d2c4a59e3d7e1bd9",
+      "path": "python-best-practices",
+      "integrity": "sha256-o6pHBS6FEKAH98j0mYRfzHOXAdXllFyMZZ4KlyqS0Lk="
+    },
+    "python-mcp-best-practices": {
+      "version": "0.1.0",
+      "commit": "52526c9248320d5a587945ae03e9859190ca9866",
+      "path": "python-mcp-best-practices",
+      "integrity": "sha256-NGjkGMYORF3aMnselvlk90lXUOq5YeWmjTTXUKh6AIY="
+    }
+  }
+}

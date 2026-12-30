@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "name": "fiap-tech-challenger-fase3",
+  "version": "0.0.1",
+  "description": "Assistente inteligente de apoio à análise clínica de pacientes com Diabetes Mellitus Tipo 2 (DM2), desenvolvido para o Tech Challenge Fase 3 da FIAP. Integra LLM especializada via fine-tuning com QLoRA, LangChain, LangGraph, MCP e RAG, utilizando prontuários sintéticos e protocolos médicos, com revisão humana (Human-in-the-Loop), segurança e auditoria. Destinado exclusivamente à pesquisa e demonstração acadêmica, sem validação clínica.",
+  "agents": [
+    "codex",
+    "claude"
+  ],
+  "skills": {
+    "docker-best-practices": {
+      "version": "0.1.0",
+      "agents": [
+        "codex",
+        "claude"
+      ]
+    },
+    "database-design": {
+      "version": "0.1.0",
+      "agents": [
+        "codex",
+        "claude"
+      ]
+    },
+    "python-best-practices": {
+      "version": "0.1.0",
+      "agents": [
+        "codex",
+        "claude"
+      ]
+    },
+    "python-mcp-best-practices": {
+      "version": "0.1.0",
+      "agents": [
+        "codex",
+        "claude"
+      ]
+    }
+  }
+}

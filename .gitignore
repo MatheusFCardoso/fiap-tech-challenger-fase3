@@ -1,0 +1,43 @@
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+
+# Local agent and assistant configuration
+.agents/
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Streamlit and local application state
+.streamlit/secrets.toml
+*.log
+
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Docker and local overrides
+docker-compose.override.yml
+docker-compose.override.yaml
+*.pid
+
+# Temporary files and reports
+tmp/
+temp/
+*.tmp
+*.bak

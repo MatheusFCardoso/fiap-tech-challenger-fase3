@@ -1,0 +1,78 @@
+name: dm2-clinical-assistant
+
+services:
+  postgres:
+    container_name: dm2-clinical-postgres
+    build: ./database
+    environment:
+      MCP_DB_PASSWORD: ${MCP_DB_PASSWORD:-}
+      POSTGRES_DB: ${POSTGRES_DB:?Defina POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?Defina POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  mcp-server: &clinical_mcp
+    container_name: dm2-clinical-mcp-server
+    build: ./mcp-server
+    depends_on:
+      postgres:
+        condition: service_healthy
+    stdin_open: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: clinical_mcp_reader
+      PGPASSWORD: ${MCP_DB_PASSWORD:-}
+      MCP_PATIENT_SCOPE: ${MCP_PATIENT_SCOPE-synthetic}
+      MCP_REFERENCE_DATE: ${MCP_REFERENCE_DATE:-}
+
+  mcp-http:
+    container_name: dm2-clinical-mcp-http
+    <<: *clinical_mcp
+    profiles: [assistant]
+    stdin_open: false
+    command: ["uvicorn", "clinical_mcp.http:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    networks: [default, lab]
+
+  dm2-clinical-assistant:
+    container_name: dm2-clinical-assistant
+    profiles: [assistant]
+    build: ./dm2-clinical-assistant
+    depends_on: [mcp-http]
+    ports:
+      - "127.0.0.1:${ASSISTANT_PORT:-8501}:8501"
+    networks: [lab]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      MCP_URL: ${MCP_URL:-http://mcp-http:8000/mcp/}
+      HF_HANDLER_OVERHEAD_TOKENS: ${HF_HANDLER_OVERHEAD_TOKENS:-512}
+      HF_ENDPOINT_URL: ${HF_ENDPOINT_URL:-}
+      HF_INFERENCE_TOKEN: ${HF_INFERENCE_TOKEN:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_REVIEW_MODEL: ${OPENAI_REVIEW_MODEL:-gpt-4o-mini}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  lab:
+
+volumes:
+  postgres_data:

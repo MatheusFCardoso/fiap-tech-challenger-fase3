@@ -1,0 +1,6 @@
+*
+!init-vector.sql
+!migrations/
+!migrations/*.sql
+!seeds/
+!seeds/seed_clinical_v1.sql
